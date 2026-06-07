@@ -1,0 +1,2690 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+        <meta name="description" content="Išskirtinė nestandartinių baldų gamyba, profesionalus pervilkimas ir restauravimas Kaune. Kemperių, jachtų salonai, HORECA lauko baldai, ugdymo įstaigų sprendimai. Premium kokybė, inžinerinis lankstumas.">
+    <meta name="keywords" content="nestandartiniai baldai, baldų gamyba, baldų pervilkimas, baldų restauravimas, kemperių baldai, jachtų salonai, lauko baldai kavinėms, restoranų baldai, mokyklų baldai, baldų meistrai Kaunas, Aleksotas">
+    <meta name="author" content="Atnaujink baldus - Nestandartinių baldų gamybos ir restauravimo meistrai">
+    <meta name="robots" content="index, follow">
+    <meta name="geo.placename" content="Kaunas, Lietuva">
+    <meta name="geo.region" content="LT-KU">
+    <meta name="geo.position" content="54.8985;23.9036">
+    <meta name="ICBM" content="54.8985, 23.9036">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Atnaujink baldus | Nestandartinių Baldų Gamyba, Pervilkimas ir Restauravimas | Kaunas">
+    <meta property="og:description" content="Specializuojamės sudėtinguose projektuose – nuo jachtų salonų iki lauko baldų kavinėms. Sky's the limit!">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="lt_LT">
+    <meta property="og:site_name" content="Atnaujink baldus">
+    
+    <title>Atnaujink baldus | Nestandartinių Baldų Gamyba, Pervilkimas ir Restauravimas | Kaunas</title>
+    
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+    
+    <style>
+        /* =========================================
+           FRONTEND STILIAI
+        ========================================= */
+                /* Projektų pasirinkimo mygtukas – vientisas stilius */
+        .project-selector-btn {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            color: var(--text);
+            font-size: 15px;
+        }
+        
+        .project-selector-btn:hover {
+            border-color: var(--primary);
+            background: var(--panel);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        body.dark-theme .project-selector-btn {
+            background: var(--soft);
+            border-color: var(--line);
+            color: var(--text);
+        }
+        
+        body.dark-theme .project-selector-btn:hover {
+            background: var(--panel);
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        /* Modernus checkbox */
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text);
+            padding: 8px 0;
+            transition: var(--transition);
+        }
+        
+        .checkbox-label:hover {
+            color: var(--primary);
+        }
+        
+        .checkbox-label input {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .checkbox-custom {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 2px solid var(--line);
+            background: var(--soft);
+            display: inline-block;
+            position: relative;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .checkbox-label:hover .checkbox-custom {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .checkbox-custom::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .checkbox-label input:checked ~ .checkbox-custom {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .checkbox-label input:checked ~ .checkbox-custom::after {
+            opacity: 1;
+        }
+        
+        body.dark-theme .checkbox-custom {
+            background: var(--soft);
+            border-color: var(--line);
+        }
+        
+        body.dark-theme .checkbox-label:hover .checkbox-custom {
+            border-color: var(--primary);
+        }
+        
+        /* Dropzone hover efektai */
+        .upload-dropzone {
+            border: 2px dashed var(--line);
+            background: var(--soft);
+            border-radius: 16px;
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .upload-dropzone:hover {
+            border-color: var(--primary);
+            background: var(--panel);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .upload-dropzone.dragover {
+            border-color: var(--primary);
+            background: rgba(184, 156, 114, 0.1);
+            transform: scale(1.01);
+        }
+        
+        body.dark-theme .upload-dropzone {
+            background: var(--soft);
+            border-color: var(--line);
+        }
+        
+        body.dark-theme .upload-dropzone:hover {
+            background: var(--panel);
+            border-color: var(--primary);
+        }
+        
+        /* Preview kortelės */
+        .preview-card {
+            position: relative;
+            aspect-ratio: 1/1;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .preview-card:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .preview-card .remove-image {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .preview-card:hover .remove-image {
+            opacity: 1;
+        }
+        
+        .preview-card .remove-image:hover {
+            background: #ef4444;
+            transform: scale(1.1);
+        }
+        
+        /* Rating žvaigždutės */
+        .rating-input {
+            display: flex;
+            gap: 8px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        
+        .rating-input i {
+            transition: var(--transition);
+            color: var(--muted);
+        }
+        
+        .rating-input i:hover {
+            transform: scale(1.15);
+            color: #f59e0b;
+            text-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+        }
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg) 0%, var(--soft) 100%);
+            margin-bottom: 60px;
+            border-radius: 0 0 48px 48px;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 40px 24px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0 0 20px;
+            background: linear-gradient(135deg, var(--text) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto 32px;
+            line-height: 1.6;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 99px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+        
+        .btn-primary {
+            background: var(--text);
+            color: var(--bg);
+            padding: 14px 36px;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--line);
+            color: var(--text);
+            padding: 14px 36px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: rgba(184, 156, 114, 0.1);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        
+        .section-tag {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+        
+        .section-title {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0 0 16px;
+        }
+        
+        .section-subtitle {
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .service-card {
+            background: var(--panel);
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--line);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--soft);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: var(--primary);
+        }
+        
+        .service-card h3 {
+            margin: 0 0 12px;
+            font-size: 20px;
+        }
+        
+        .service-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+        }
+        
+        .sector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin: 40px 0;
+        }
+        
+        .sector-item {
+            background: var(--soft);
+            border-radius: 16px;
+            padding: 20px 12px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: default;
+        }
+        
+        .sector-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-4px);
+        }
+        
+        .sector-item i {
+            font-size: 28px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .sector-item span {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 99px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .step h4 {
+            margin: 0 0 10px;
+            font-size: 18px;
+        }
+        
+        .step p {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .section-alt {
+            background: var(--soft);
+            border-radius: 32px;
+            padding: 60px 40px;
+            margin: 60px 0;
+        }
+        
+        .project-card .project-thumb {
+            position: relative;
+        }
+        
+        .project-category {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            color: white;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-weight: 500;
+        }
+        
+        .project-card.active-project {
+            border: 1px solid #f59e0b !important;
+            background: var(--panel);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card.active-project:hover {
+            border-color: #f59e0b !important;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.25) !important;
+        }
+        
+        .project-thumb {
+            position: relative !important;
+            overflow: hidden !important;
+        }
+        
+        .project-status {
+            position: absolute !important;
+            top: 12px !important;
+            right: 12px !important;
+            background: rgba(15, 23, 42, 0.85) !important;
+            backdrop-filter: blur(4px) !important;
+            color: #f59e0b !important;
+            padding: 6px 12px !important;
+            border-radius: 99px !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            font-size: 11px !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.5px !important;
+            border: 1px solid rgba(245, 158, 11, 0.4) !important;
+            z-index: 10 !important;
+        }
+        
+        .project-status-spinner {
+            width: 12px !important;
+            height: 12px !important;
+            border: 2px solid rgba(245, 158, 11, 0.25) !important;
+            border-radius: 50% !important;
+            border-top-color: #f59e0b !important;
+            animation: spinAround 0.8s linear infinite !important;
+            display: inline-block !important;
+        }
+        
+        @keyframes spinAround {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .project-card.active-project::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24, #f59e0b);
+            animation: shimmerOrange 2s infinite;
+            z-index: 5;
+        }
+        
+        @keyframes shimmerOrange {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+        
+        body.dark-theme .project-status {
+            background: rgba(0, 0, 0, 0.8) !important;
+        }
+        
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        
+        .contact-form {
+            background: var(--panel);
+            padding: 32px;
+            border-radius: 24px;
+            border: 1px solid var(--line);
+        }
+        
+        .contact-form h3 {
+            margin: 0 0 24px;
+            font-size: 22px;
+        }
+        
+        .contact-right {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: var(--panel);
+            border-radius: 20px;
+            border: 1px solid var(--line);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--soft);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .contact-text h4 {
+            margin: 0 0 4px;
+            font-size: 16px;
+        }
+        
+        .contact-text p {
+            margin: 0;
+            color: var(--muted);
+        }
+        
+        .google-maps {
+            background: var(--soft);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            height: 250px;
+        }
+        
+        .google-maps iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            font-family: inherit;
+            color: var(--text);
+            transition: var(--transition);
+        }
+        
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(184, 156, 114, 0.2);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        #completedProjectsSection {
+            margin-top: 60px;
+        }
+        
+        .filter-btn {
+            background: transparent;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            color: var(--muted);
+        }
+        
+        .filter-btn:hover {
+            background: var(--soft);
+            color: var(--text);
+        }
+        
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .image-manager {
+            display: grid;
+            gap: 16px;
+        }
+        
+        .gallery-thumb {
+            aspect-ratio: 1/1;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--line);
+        }
+        
+        .gallery-thumb:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+        }
+        
+        .gallery-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10001;
+            padding: 40px;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .lightbox-close:hover {
+            transform: scale(1.1);
+            color: var(--primary);
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            border: none;
+            color: white;
+            font-size: 32px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10002;
+        }
+        
+        .lightbox-nav:hover {
+            background: var(--primary);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .lightbox-prev { left: 30px; }
+        .lightbox-next { right: 30px; }
+        
+        .lightbox-counter {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 10002;
+        }
+        
+        .loading-spinner {
+            text-align: center;
+            padding: 40px;
+            color: var(--muted);
+        }
+        
+        .loading-spinner i {
+            font-size: 32px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--muted);
+        }
+        
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+        
+        .footer {
+            margin-top: 80px;
+            padding: 40px 0;
+            border-top: 1px solid var(--line);
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+        
+                /* =========================================
+           ATSILIEPIMŲ KARUSELĖ (kaip admin kortelės)
+        ========================================= */
+                .reviews-carousel-container {
+            position: relative;
+            margin: 40px 0;
+            padding: 0 50px;
+            overflow: visible;
+        }
+        
+        .reviews-carousel {
+            overflow: visible;
+            position: relative;
+            padding: 10px 0;
+        }
+        
+        .reviews-track {
+            display: flex;
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            gap: 24px;
+        }
+        
+        .review-card {
+            flex: 0 0 calc(33.333% - 16px);
+            min-width: 0;
+            background: var(--panel);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(184, 156, 114, 0.15);
+        }
+        
+        .review-card-image {
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            background: var(--soft);
+            position: relative;
+        }
+        
+        .review-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .review-card:hover .review-card-image img {
+            transform: scale(1.05);
+        }
+        
+        .review-rating {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            padding: 4px 10px;
+            border-radius: 99px;
+            display: flex;
+            gap: 4px;
+        }
+        
+        .review-rating i {
+            color: #f59e0b;
+            font-size: 11px;
+        }
+        
+        .review-card-content {
+            padding: 18px 20px;
+        }
+        
+        .review-card-content h3 {
+            margin: 0 0 6px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        
+        .review-card-content p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .review-project-name {
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+                        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .carousel-nav i {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .carousel-nav:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .carousel-prev { left: -10px; }
+        .carousel-next { right: -10px; }
+        
+        /* Tamsi tema – rodyklės stilizacija */
+        body.dark-theme .carousel-nav {
+            background: var(--panel);
+            border-color: var(--line);
+            color: var(--text);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        body.dark-theme .carousel-nav i {
+            color: var(--text);
+        }
+        
+        body.dark-theme .carousel-nav:hover {
+            background: var(--primary);
+            color: #121212;
+            border-color: var(--primary);
+        }
+        
+        body.dark-theme .carousel-nav:hover i {
+            color: #121212;
+        }
+        
+        @media (max-width: 1024px) {
+            .reviews-carousel-container { padding: 0 50px; }
+            .review-card { flex: 0 0 calc(50% - 12px); }
+            .carousel-nav { width: 44px; height: 44px; }
+            .carousel-nav i { font-size: 18px; }
+        }
+        
+        @media (max-width: 768px) {
+            .reviews-carousel-container { padding: 0 40px; }
+            .review-card { flex: 0 0 100%; }
+            .carousel-nav { width: 40px; height: 40px; }
+            .carousel-prev { left: -12px; }
+            .carousel-next { right: -12px; }
+            .carousel-nav i { font-size: 16px; }
+        }
+        
+        @media (max-width: 480px) {
+            .reviews-carousel-container { padding: 0 35px; }
+            .carousel-nav { width: 36px; height: 36px; }
+            .carousel-prev { left: -10px; }
+            .carousel-next { right: -10px; }
+            .carousel-nav i { font-size: 14px; }
+        }
+        
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 32px;
+        }
+        
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--line);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .carousel-dot.active {
+            background: var(--primary);
+            width: 24px;
+            border-radius: 4px;
+        }
+        
+        /* Mygtukas palikti atsiliepimą */
+        .leave-review-btn {
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Atsiliepimo modalas */
+        .review-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            padding: 20px;
+        }
+        
+        .review-modal.active {
+            display: flex;
+        }
+        
+        .review-modal-content {
+            background: var(--panel);
+            border-radius: 24px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .review-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px;
+            border-bottom: 1px solid var(--line);
+        }
+        
+        .review-modal-header h3 {
+            margin: 0;
+            font-size: 22px;
+        }
+        
+        .review-modal-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: var(--soft);
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .review-modal-close:hover {
+            transform: rotate(90deg);
+            background: var(--soft-2);
+        }
+        
+        .review-form-modal {
+            padding: 24px;
+        }
+        
+        .review-form-modal .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .review-form-modal .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .review-form-modal select {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            font-family: inherit;
+            color: var(--text);
+        }
+        
+        .review-form-modal .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .section-alt { padding: 40px 20px; }
+            .btn-group { flex-direction: column; align-items: center; }
+            .btn-primary, .btn-outline { width: 100%; max-width: 280px; text-align: center; }
+            .google-maps { height: 200px; }
+            .review-form-modal .form-row { grid-template-columns: 1fr; gap: 0; }
+            .lightbox-nav { width: 40px; height: 40px; font-size: 24px; }
+            .lightbox-prev { left: 10px; }
+            .lightbox-next { right: 10px; }
+        }
+        
+        /* Viešas projektų selectorius */
+        .project-selector-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 10001;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .project-selector-modal.active {
+            display: flex;
+        }
+        
+        .project-selector-box {
+            background: var(--panel);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-selector-header {
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .project-selector-header input {
+            flex: 1;
+            padding: 10px 16px;
+            border: 1px solid var(--line);
+            border-radius: 40px;
+            background: var(--soft);
+            margin-right: 16px;
+        }
+        
+        .project-selector-grid {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+            overflow-y: auto;
+            max-height: 500px;
+        }
+        
+        .project-selector-item {
+            background: var(--soft);
+            border-radius: 16px;
+            padding: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .project-selector-item:hover {
+            transform: translateY(-2px);
+            background: var(--soft-2);
+        }
+        
+        .project-selector-item.selected {
+            border-color: var(--primary);
+            background: rgba(184, 156, 114, 0.1);
+        }
+        
+        .project-selector-item img {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+        
+        .project-selector-item .info h4 {
+            margin: 0 0 4px;
+            font-size: 14px;
+        }
+        
+        .project-selector-item .info p {
+            margin: 0;
+            font-size: 11px;
+            color: var(--muted);
+        }
+        
+        .image-manager {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 16px;
+        }
+        
+        .preview-card {
+            position: relative;
+            aspect-ratio: 1/1;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            cursor: pointer;
+        }
+        
+        .preview-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .preview-card .remove-image {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        
+        .preview-card:hover .remove-image {
+            opacity: 1;
+        }
+        
+        /* Detail images grid */
+        .detail-images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+        
+        .detail-image {
+            aspect-ratio: 1/1;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid var(--line);
+            transition: var(--transition);
+        }
+        
+        .detail-image:hover {
+            transform: scale(1.03);
+            border-color: var(--primary);
+        }
+        
+        .detail-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+		                /* =========================================
+           STATISTIKOS BLOKAS – PREMIUM VERSIJA
+        ========================================= */
+        .stats-highlight {
+            background: linear-gradient(135deg, var(--soft) 0%, var(--panel) 100%);
+            border-radius: 40px;
+            padding: 40px 30px;
+            margin: 60px 0;
+            border: 1px solid var(--line);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Dekoratyvinis fonas */
+        .stats-highlight::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(184,156,114,0.03) 0%, transparent 70%);
+            animation: rotateBg 20s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes rotateBg {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-highlight-item {
+            padding: 20px 10px;
+            transition: var(--transition);
+            position: relative;
+            border-radius: 24px;
+        }
+        
+        /* Hover efektas su glow */
+        .stat-highlight-item:hover {
+            transform: translateY(-8px);
+            background: rgba(184, 156, 114, 0.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+        
+        .stat-highlight-icon {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary), #d4b585);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 28px;
+            color: white;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(184, 156, 114, 0.2);
+        }
+        
+        .stat-highlight-item:hover .stat-highlight-icon {
+            transform: scale(1.1) rotate(5deg);
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(184, 156, 114, 0.35);
+        }
+        
+        /* Skaičių stilius su gradientu */
+        .stat-highlight-number {
+            font-size: 38px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), #d4b585);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+            margin-bottom: 5px;
+            font-family: monospace;
+            letter-spacing: -1px;
+        }
+        
+        .stat-suffix {
+            font-size: 20px;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--muted), var(--text));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .stat-highlight-label {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        /* Žvaigždutės su glow */
+        .stat-stars {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+        }
+        
+        .stat-stars i {
+            font-size: 14px;
+            text-shadow: 0 0 4px rgba(245, 158, 11, 0.5);
+        }
+        
+        /* Progreso juosta su glow */
+        .stat-progress-bar {
+            width: 80%;
+            height: 6px;
+            background: var(--line);
+            border-radius: 3px;
+            margin: 12px auto 0;
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .stat-progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #fbbf24, var(--primary));
+            border-radius: 3px;
+            transition: width 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Animuota juostelė progresui */
+        .stat-progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* Pridėtas counter efektas */
+        .stat-number-animate {
+            display: inline-block;
+            animation: counterPop 0.3s ease-out;
+        }
+        
+        @keyframes counterPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .stats-highlight {
+                padding: 30px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+        }
+        
+        /* Tamsios temos pritaikymas */
+        body.dark-theme .stats-highlight {
+            background: linear-gradient(135deg, var(--soft) 0%, var(--panel) 100%);
+        }
+        
+        body.dark-theme .stat-highlight-item:hover {
+            background: rgba(184, 156, 114, 0.1);
+        }
+		        /* 3D žvaigždučių animacija */
+        @keyframes star3dPop {
+            0% {
+                transform: scale(0) rotateY(0deg);
+                opacity: 0;
+                filter: blur(4px);
+            }
+            30% {
+                transform: scale(1.3) rotateY(180deg);
+                opacity: 0.8;
+            }
+            60% {
+                transform: scale(0.9) rotateY(360deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotateY(360deg);
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+        
+        /* Spindesio animacija (pulsuojantis glow) */
+        @keyframes starGlow {
+            0% {
+                text-shadow: 0 0 2px rgba(245, 158, 11, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                text-shadow: 0 0 12px rgba(245, 158, 11, 0.8), 0 0 20px rgba(245, 158, 11, 0.4);
+                transform: scale(1.08);
+                color: #fbbf24;
+            }
+            100% {
+                text-shadow: 0 0 2px rgba(245, 158, 11, 0.3);
+                transform: scale(1);
+            }
+        }
+        
+        /* Papildomas švytėjimo efektas aplink žvaigždes */
+        .stat-stars {
+            position: relative;
+            isolation: isolate;
+        }
+        
+        .stat-stars::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            border-radius: 50%;
+        }
+        
+        .stat-stars:hover::after {
+            opacity: 1;
+            animation: starFieldPulse 1.5s ease infinite;
+        }
+        
+        @keyframes starFieldPulse {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.3; }
+        }
+        
+        /* Žvaigždžių hover efektas */
+        .stat-stars i {
+            transition: all 0.2s ease;
+            cursor: default;
+        }
+        
+        .stat-stars i:hover {
+            transform: scale(1.15) rotate(5deg);
+            text-shadow: 0 0 15px rgba(245, 158, 11, 0.9);
+        }
+		        /* Žvaigždučių animacijos */
+        @keyframes star3dPop {
+            0% {
+                transform: scale(0) rotateY(0deg);
+                opacity: 0;
+                filter: blur(4px);
+            }
+            30% {
+                transform: scale(1.3) rotateY(180deg);
+                opacity: 0.8;
+            }
+            60% {
+                transform: scale(0.9) rotateY(360deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotateY(360deg);
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+        
+        @keyframes starGlow {
+            0% {
+                text-shadow: 0 0 2px rgba(245, 158, 11, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                text-shadow: 0 0 12px rgba(245, 158, 11, 0.8), 0 0 20px rgba(245, 158, 11, 0.4);
+                transform: scale(1.08);
+                color: #fbbf24;
+            }
+            100% {
+                text-shadow: 0 0 2px rgba(245, 158, 11, 0.3);
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes starPulse {
+            0% { transform: scale(1); text-shadow: 0 0 2px rgba(245, 158, 11, 0.3); }
+            50% { transform: scale(1.08); text-shadow: 0 0 12px rgba(245, 158, 11, 0.8); }
+            100% { transform: scale(1); text-shadow: 0 0 2px rgba(245, 158, 11, 0.3); }
+        }
+        
+        /* Bazinis žvaigždučių stilius */
+        .stat-stars i {
+            display: inline-block;
+            font-size: 16px;
+            margin: 0 2px;
+            transition: all 0.2s ease;
+            color: #f59e0b;
+        }
+        
+        .stat-stars i.far {
+            color: var(--muted);
+        }
+        
+        .stat-stars i.fas {
+            color: #f59e0b;
+        }
+        
+        /* Užtikriname, kad žvaigždutės išliktų matomos */
+        .stat-stars i {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+		        /* Premium features */
+        .premium-features {
+            margin: 80px 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            background: var(--panel);
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--line);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), #d4b585);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: white;
+        }
+        
+        .feature-card h3 {
+            margin: 0 0 12px;
+            font-size: 18px;
+        }
+        
+        .feature-card p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+        }
+        
+        @media (max-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+		        /* Hero fono paveikslėlis */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-bottom: 60px;
+            border-radius: 0 0 48px 48px;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 0;
+        }
+        
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.3) 100%);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 40px 24px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            color: white;
+            background: none;
+            -webkit-text-fill-color: white;
+        }
+        
+        .hero p {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .hero-badge {
+            background: var(--primary);
+            color: #121212;
+        }
+        
+        .btn-primary {
+            background: white;
+            color: #1d1d1d;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-outline {
+            border-color: white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+        
+        /* Tamsi tema */
+        body.dark-theme .hero-bg::after {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%);
+        }
+		        /* Kontaktų nuorodų hover efektai */
+        .contact-text a {
+            transition: var(--transition);
+        }
+        
+        .contact-text a:hover {
+            color: var(--primary) !important;
+            transform: translateX(4px);
+            display: inline-block;
+        }
+                /* Kontaktų formos mygtukas */
+        .submit-btn {
+            background: var(--primary) !important;
+            color: #121212 !important;
+            font-weight: 700 !important;
+            transition: var(--transition) !important;
+        }
+        
+        .submit-btn:hover {
+            background: #d4b585 !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Tamsi tema */
+        body.dark-theme .submit-btn {
+            background: var(--primary) !important;
+            color: #121212 !important;
+        }
+        
+        body.dark-theme .submit-btn:hover {
+            background: #d4b585 !important;
+        }
+               
+        
+       /* =========================================
+   MOBILI NAVIGACIJA (HAMBURGER)
+========================================= */
+
+/* Hamburger mygtukas */
+.mobile-menu-toggle {
+    display: none;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    width: 45px;
+    height: 45px;
+    background: var(--primary);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 1001;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-menu-toggle:hover {
+    background: #d4b585;
+    transform: scale(1.05);
+}
+
+/* Sidebar mobilus variantas */
+@media (max-width: 1024px) {
+    .mobile-menu-toggle {
+        display: flex !important;
+    }
+    
+    .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 999;
+        cursor: pointer;
+        display: none;
+    }
+    
+    .sidebar-overlay.active {
+        display: block;
+    }
+    
+    .main-content {
+        padding: 80px 15px 20px;
+    }
+}
+.sidebar.menu-open {
+    left: 0 !important;
+}
+
+/* Desktop versija – neperrašome JS inline stilių */
+@media (min-width: 1025px) {
+    /* Neperrašome left, nes JS jį valdo */
+    .sidebar {
+        display: block !important;
+        position: fixed !important;
+        top: 0 !important;
+        width: 280px !important;
+        height: 100vh !important;
+        z-index: 1000 !important;
+        background: var(--panel) !important;
+        overflow-y: auto !important;
+        /* NEKEIČIAME left - paliekame JS nustatytą 0px */
+    }
+    
+   .main-content {
+    margin-left: 280px;
+    min-width: 0;
+}
+    
+    .mobile-menu-toggle,
+    .sidebar-overlay {
+        display: none !important;
+    }
+    
+    body {
+        overflow-x: hidden;
+    }
+}
+/* VISIŠKAS SCROLL JUOSTOS PAŠALINIMAS */
+html, body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+    position: relative !important;
+}
+
+.admin-app {
+    overflow-x: hidden !important;
+    width: 100% !important;
+}
+
+/* Pataisome galimus probleminius elementus */
+.hero,
+.hero-content,
+.services-grid,
+.sector-grid,
+.process-steps,
+.contact-wrapper,
+.premium-features,
+.features-grid,
+.section-alt,
+.stats-highlight,
+.reviews-carousel-container {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+/* Karuselei – neužlipti už kraštų */
+.reviews-track {
+    flex-wrap: nowrap;
+}
+
+.carousel-nav {
+    display: flex !important;
+}
+
+/* Grid'ai neperliptų */
+.projects-grid,
+.image-manager {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+/* Paskutinis garantas – visi vaikai */
+* {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+    </style>
+	    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Atnaujink baldus",
+        "alternateName": "Nestandartinių baldų gamyba ir restauravimas",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Zylių g. 9",
+            "addressLocality": "Kaunas",
+            "addressRegion": "Kauno apskritis",
+            "addressCountry": "LT"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 54.8985,
+            "longitude": 23.9036
+        },
+        "telephone": "+37064725814",
+        "email": "info@atnaujinkbaldus.lt"
+    }
+    </script>
+</head>
+<body>
+
+    <div class="admin-app">
+        
+        <aside class="sidebar">
+                        <div class="sidebar-logo">
+                🪑 <strong>Atnaujink baldus</strong>
+            </div>
+            
+            <div class="sidebar-section">
+                <div class="sidebar-label">Navigacija</div>
+                <div class="sidebar-projects">
+                    <div class="sidebar-project active" data-page="home">
+                        <i class="fas fa-home" style="margin-right: 10px;"></i> Pagrindinis
+                    </div>
+                    <div class="sidebar-project" data-page="gallery">
+                        <i class="fas fa-images" style="margin-right: 10px;"></i> Galerija
+                    </div>
+                    <div class="sidebar-project" data-page="services">
+                        <i class="fas fa-cogs" style="margin-right: 10px;"></i> Paslaugos
+                    </div>
+                    <div class="sidebar-project" data-page="reviews">
+                        <i class="fas fa-star" style="margin-right: 10px;"></i> Atsiliepimai
+                    </div>
+                    <div class="sidebar-project" data-page="contact">
+                        <i class="fas fa-envelope" style="margin-right: 10px;"></i> Kontaktai
+                    </div>
+                </div>
+            </div>
+            
+                        <!-- Kategorijų sekcija pašalinta – ji reikalinga tik galerijos puslapyje -->
+            
+            <div class="sidebar-section" style="margin-top: auto;">
+                <div class="sidebar-label">Išvaizda</div>
+                <div class="theme-switch-wrapper">
+                    <span class="theme-label">Šviesi</span>
+                    <label class="ios-switch">
+                        <input type="checkbox" id="themeToggleCheckbox">
+                        <span class="ios-slider"></span>
+                    </label>
+                    <span class="theme-label">Tamsi</span>
+                </div>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            
+                                    <section class="hero">
+                <div class="hero-bg"></div>
+                <div class="hero-content">
+                    <span class="hero-badge">
+                        <i class="fas fa-crown"></i> Premium meistrai
+                    </span>
+                    <h1>Nestandartinių baldų gamyba, pervilkimas ir profesionalus restauravimas</h1>
+                    <p>Nuo prabangių jachtų ir kemperių salonų iki patvarių bei stilingų lauko baldų kavinėms, restoranams, mokykloms ar darželiams. Įgyvendiname unikalius, techniškai sudėtingus projektus, kurių kiti dažniausiai nesiima. Meistrų dirbtuvės įsikūrusios Kaune (Aleksote), tačiau užsakymus priimame ir sėkmingai vykdome visoje Lietuvoje. Aukščiausia kokybė ir išskirtinis dizainas – mūsų klientams ribų nėra!</p>
+                    <div class="btn-group">
+                        <a href="#completedProjectsSection" class="btn-primary">Peržiūrėti projektus</a>
+                        <a href="#contact" class="btn-outline">Gauti konsultaciją</a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- PASLAUGOS -->
+            <div class="section-header">
+                <span class="section-tag">KĄ DAROME</span>
+                <h2 class="section-title">Mūsų paslaugos</h2>
+                <p class="section-subtitle">Profesionalus požiūris į kiekvieną baldą</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-couch"></i></div>
+                    <h3>Baldų restauravimas</h3>
+                    <p>Visapusiškas baldų atnaujinimas, grąžinant originalų grožį ir stiprumą.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-tshirt"></i></div>
+                    <h3>Baldų pervilkimas</h3>
+                    <p>Profesionalus pervilkimas su premium klasės audiniais ir medžiagomis.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-tools"></i></div>
+                    <h3>Baldų remontas</h3>
+                    <p>Konstrukcijų stiprinimas, detalių keitimas, mechanizmų taisymas.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-pencil-ruler"></i></div>
+                    <h3>Individualūs projektai</h3>
+                    <p>Unikalūs sprendimai pagal jūsų poreikius ir idėjas.</p>
+                </div>
+            </div>
+            
+                        <!-- ATSILIEPIMŲ KARUSELĖ -->
+            <div id="reviewsSection" class="section-header">
+                <span class="section-tag">KLIENTŲ ATSILIEPIMAI</span>
+                <h2 class="section-title">Ką sako mūsų klientai</h2>
+                <p class="section-subtitle">Jūsų pasitenkinimas – geriausias įvertinimas</p>
+            </div>
+
+                        <div class="reviews-carousel-container">
+                <div class="reviews-carousel" id="reviewsCarousel">
+                    <div class="reviews-track" id="reviewsTrack">
+                        <div class="loading-spinner"><i class="fas fa-spinner"></i> Kraunami atsiliepimai...</div>
+                    </div>
+                </div>
+                <button class="carousel-nav carousel-prev" id="reviewsPrev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-nav carousel-next" id="reviewsNext">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="carousel-dots" id="reviewsDots"></div>
+            </div>
+            
+            <!-- Mygtukas apačioje -->
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn-primary leave-review-btn" id="openReviewModalBtn">
+                    <i class="fas fa-pen"></i> Palikti atsiliepimą
+                </button>
+            </div>
+                                    <!-- STATISTIKOS BLOKAS SU ANIMACIJA -->
+            <div class="stats-highlight">
+                <div class="stats-grid">
+                    <div class="stat-highlight-item" data-count="0">
+                        <div class="stat-highlight-icon">
+                            <i class="fas fa-smile-wink"></i>
+                        </div>
+                        <div class="stat-highlight-number">
+                            <span class="stat-number-animate" id="statHappyClients">0</span>
+                            <span class="stat-suffix">+</span>
+                        </div>
+                        <div class="stat-highlight-label">Patenkintų klientų</div>
+                    </div>
+                    
+                    <div class="stat-highlight-item" data-count="0">
+                        <div class="stat-highlight-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-highlight-number">
+                            <span class="stat-number-animate" id="statAvgRating">0.0</span>
+                            <span class="stat-suffix">/5</span>
+                        </div>
+                        <div class="stat-highlight-label">Vidutinis įvertinimas</div>
+                        <div class="stat-stars" id="statStars">
+                            <i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-highlight-item" data-count="0">
+                        <div class="stat-highlight-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+                        <div class="stat-highlight-number">
+                            <span class="stat-number-animate" id="statProjects">0</span>
+                            <span class="stat-suffix">+</span>
+                        </div>
+                        <div class="stat-highlight-label">Įvykdytų projektų</div>
+                    </div>
+                    
+                    <div class="stat-highlight-item" data-count="15">
+                        <div class="stat-highlight-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-highlight-number">
+                            <span class="stat-number-animate" id="statYears">15</span>
+                            <span class="stat-suffix">+</span>
+                        </div>
+                        <div class="stat-highlight-label">Metų patirtis</div>
+                    </div>
+                </div>
+            </div>
+            <!-- VIEŠASIS SEKTORIUS -->
+            <div class="section-alt">
+                <div class="section-header">
+                    <span class="section-tag">MŪSŲ KLIENTAI</span>
+                    <h2 class="section-title">Pasitiki viešasis sektorius</h2>
+                    <p class="section-subtitle">Dirbame su įstaigomis visoje Lietuvoje</p>
+                </div>
+                
+                <div class="sector-grid">
+                    <div class="sector-item"><i class="fas fa-school"></i><span>Mokyklos</span></div>
+                    <div class="sector-item"><i class="fas fa-child"></i><span>Darželiai</span></div>
+                    <div class="sector-item"><i class="fas fa-utensils"></i><span>Restoranai</span></div>
+                    <div class="sector-item"><i class="fas fa-mug-hot"></i><span>Kavinės</span></div>
+                    <div class="sector-item"><i class="fas fa-hotel"></i><span>Viešbučiai</span></div>
+                    <div class="sector-item"><i class="fas fa-music"></i><span>Klubai</span></div>
+                    <div class="sector-item"><i class="fas fa-beer"></i><span>Barai</span></div>
+                    <div class="sector-item"><i class="fas fa-building"></i><span>Biurai</span></div>
+                    <div class="sector-item"><i class="fas fa-hospital-user"></i><span>Sveikatos įstaigos</span></div>
+                    <div class="sector-item"><i class="fas fa-landmark"></i><span>Savivaldybės</span></div>
+                </div>
+            </div>
+            
+            <!-- VYKDOMI PROJEKTAI -->
+            <div id="activeProjectsSection" style="display: none;">
+                <div class="section-header">
+                    <span class="section-tag">ŠIUO METU</span>
+                    <h2 class="section-title">Vykdomi projektai 🚀</h2>
+                    <p class="section-subtitle">Šiuo metu dirbame prie šių užsakymų</p>
+                </div>
+                <div id="activeProjectsGrid" class="projects-grid"></div>
+            </div>
+            
+            <!-- UŽBAIGTI PROJEKTAI -->
+            <div id="completedProjectsSection">
+                <div class="section-header">
+                    <span class="section-tag">MŪSŲ DARBAI</span>
+                    <h2 class="section-title">Naujausi atlikti darbai</h2>
+                    <p class="section-subtitle">Prieš ir po restauravimo</p>
+                </div>
+                <div id="completedProjectsGrid" class="projects-grid"></div>
+            </div>
+                        <!-- PREMIUM PRIVALUMAI -->
+            <div class="premium-features">
+                <div class="section-header">
+                    <span class="section-tag">KODĖL MES</span>
+                    <h2 class="section-title">Jokių ribų jūsų idėjoms</h2>
+                    <p class="section-subtitle">Specializuojamės ten, kur kiti sustoja</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-ship"></i></div>
+                        <h3>Jachtų ir kemperių salonai</h3>
+                        <p>Specializuoti sprendimai laivų ir kemperių interjerams – nuo sėdynių atnaujinimo iki pilno salonų įrengimo.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-utensils"></i></div>
+                        <h3>HORECA sektorius</h3>
+                        <p>Restoranų, kavinių, viešbučių baldai – patvarūs, stilingi, atitinkantys intensyvų naudojimą.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-school"></i></div>
+                        <h3>Ugdymo įstaigos</h3>
+                        <p>Mokyklų, darželių, universitetų baldai – saugūs, ergonomiški, ilgaamžiai.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-couch"></i></div>
+                        <h3>Nestandartiniai projektai</h3>
+                        <p>Bet kokia jūsų idėja – nuo koncepcijos iki įgyvendinimo. Inžinerinis lankstumas ir ekspertiškumas.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- KODĖL MES -->
+            <div class="section-alt">
+                <div class="section-header">
+                    <span class="section-tag">KODĖL MES</span>
+                    <h2 class="section-title">Kodėl verta rinktis mus?</h2>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <h3>15+ metų patirtis</h3>
+                        <p>Ilgametė patirtis baldų restauravimo srityje.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-trophy"></i></div>
+                        <h3>Kokybiškos medžiagos</h3>
+                        <p>Dirbame tik su premium klasės audiniais ir medžiagomis.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-medal"></i></div>
+                        <h3>Garantija</h3>
+                        <p>Suteikiame garantiją visiems atliktiems darbams.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-clock"></i></div>
+                        <h3>Laiku</h3>
+                        <p>Laikomės sutartų terminų ir pažadų.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DARBO EIGA -->
+            <div class="section-header">
+                <span class="section-tag">KAIP DIRBAME</span>
+                <h2 class="section-title">Darbo eiga</h2>
+            </div>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Konsultacija</h4>
+                    <p>Susisiekite, aptarsime jūsų poreikius</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Vertinimas</h4>
+                    <p>Įvertiname baldų būklę ir darbų apimtį</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Medžiagų parinkimas</h4>
+                    <p>Surenkame audinių pavyzdžius</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Darbų vykdymas</h4>
+                    <p>Restauruojame jūsų baldus</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h4>Pristatymas</h4>
+                    <p>Atnaujintas baldas grįžta pas jus</p>
+                </div>
+            </div>
+            
+            <!-- KONTAKTAI -->
+            <div id="contact" class="section-header">
+                <span class="section-tag">SUSISIEKITE</span>
+                <h2 class="section-title">Turite klausimų?</h2>
+                <p class="section-subtitle">Susisiekite su mumis – atsakysime į visus klausimus</p>
+            </div>
+            
+            <div class="contact-wrapper">
+                            <div class="contact-form">
+                <h3>Rašykite mums</h3>
+                <form id="contactForm">
+                    <div style="margin-bottom: 16px;">
+                        <input type="text" id="contactName" placeholder="Jūsų vardas" class="form-input" required>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <input type="email" id="contactEmail" placeholder="El. paštas" class="form-input" required>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <input type="tel" id="contactPhone" placeholder="Telefonas" class="form-input">
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <textarea id="contactMessage" placeholder="Jūsų žinutė..." class="form-textarea" rows="4" required></textarea>
+                    </div>
+                    
+                    <!-- Nuotraukų įkėlimas -->
+                    <div class="form-group">
+                        <label>Prisekite nuotraukas (neprivaloma, max 20MB)</label>
+                        <label class="upload-dropzone" id="contactImagesDropzone">
+                            <input type="file" id="contactImages" multiple accept="image/*,application/pdf">
+                            <div class="dropzone-content">
+                                <div class="dropzone-icon">↑</div>
+                                <div class="dropzone-text">Tempkite failus arba spauskite</div>
+                                <div class="dropzone-subtext">JPG, PNG, WEBP, PDF (max 20MB)</div>
+                            </div>
+                        </label>
+                        <div id="contactImagesPreview" class="image-manager" style="grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); margin-top: 16px;"></div>
+                        <div id="contactFilesList" style="margin-top: 8px; font-size: 12px; color: var(--muted);"></div>
+                    </div>
+                    
+                                        <button type="submit" class="btn-primary submit-btn" style="width: 100%; margin-top: 16px; background: var(--primary); color: #121212; font-weight: 700; padding: 14px 28px; border-radius: 12px; border: none; cursor: pointer; transition: all 0.3s ease;">
+                        <i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Siųsti žinutę
+                    </button>
+                </form>
+            </div>
+                
+                <div class="contact-right">
+                                        <div class="contact-info">
+                        <div class="contact-item">
+    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+    <div class="contact-text">
+        <h4>Telefonas</h4>
+        <a href="tel:+37064725814" style="color: var(--text); text-decoration: none; transition: var(--transition);">+370 647 25814</a>
+    </div>
+</div>
+                        <div class="contact-item">
+    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+    <div class="contact-text">
+        <h4>El. paštas</h4>
+        <a href="mailto:info@atnaujinkbaldus.lt" style="color: var(--text); text-decoration: none; transition: var(--transition);">info@atnaujinkbaldus.lt</a>
+    </div>
+</div>
+                        <div class="contact-item">
+    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+    <div class="contact-text">
+        <h4>Adresas</h4>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=Zylių+g.+9,+Kaunas" target="_blank" style="color: var(--text); text-decoration: none; transition: var(--transition);">Zylių g. 9, Kaunas</a>
+    </div>
+</div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                            <div class="contact-text">
+                                <h4>Darbo laikas</h4>
+                                <p>I-V: 9:00 - 18:00<br>VI-VII: Susitarus</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                                                            <div class="google-maps">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2294.123456789!2d23.9036!3d54.8985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46e7224bc6e1c9c5%3A0x5b3d1f8d7a9f8e1!2sZyli%C5%B3%20g.%209%2C%20Kaunas!5e0!3m2!1slt!2slt!4v1700000000000!5m2!1slt!2slt" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <div style="text-align: center; margin-top: 12px;">
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=Zylių+g.+9,+Kaunas" target="_blank" style="color: var(--primary); text-decoration: none; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;">
+                                <i class="fas fa-external-link-alt"></i> Atidaryti žemėlapiuose
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+                        <div class="footer">
+                <p>&copy; 2024-2026 Atnaujink baldus | Nestandartinių baldų gamyba, pervilkimas ir restauravimas | Kaunas, Zylių g. 9</p>
+                <p style="margin-top: 10px; font-size: 12px;">
+                    <i class="fas fa-ship"></i> Jachtų salonai | 
+                    <i class="fas fa-caravan"></i> Kemperių baldai | 
+                    <i class="fas fa-utensils"></i> HORECA baldai | 
+                    <i class="fas fa-school"></i> Ugdymo įstaigų baldai
+                </p>
+            </div>
+            
+        </main>
+    </div>
+    
+        <!-- ATSILIEPIMO MODALAS (VIEŠAS) – TAS PATS KAIP ADMIN -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-box" style="max-width: 700px;">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-kicker">PALIKITE ATSILIEPIMĄ</div>
+                    <h2 id="reviewModalTitle">Jūsų nuomonė mums svarbi</h2>
+                </div>
+                <button class="close-btn" id="closeReviewModalBtn">×</button>
+            </div>
+            
+            <form id="publicReviewForm" class="project-form">
+                <div class="form-group">
+                    <label>Jūsų vardas *</label>
+                    <input type="text" id="publicReviewName" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>El. paštas (neprivaloma)</label>
+                        <input type="email" id="publicReviewEmail">
+                    </div>
+                    <div class="form-group">
+                        <label>Telefonas (neprivaloma)</label>
+                        <input type="tel" id="publicReviewPhone">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Įvertinimas (1-5 žvaigždutės)</label>
+                    <div class="rating-input" id="publicRating" style="display: flex; gap: 8px; font-size: 28px; cursor: pointer;">
+                        <i class="far fa-star" data-rating="1" style="color: var(--primary);"></i>
+                        <i class="far fa-star" data-rating="2" style="color: var(--primary);"></i>
+                        <i class="far fa-star" data-rating="3" style="color: var(--primary);"></i>
+                        <i class="far fa-star" data-rating="4" style="color: var(--primary);"></i>
+                        <i class="far fa-star" data-rating="5" style="color: var(--primary);"></i>
+                    </div>
+                    <input type="hidden" id="publicRatingValue" value="5">
+                </div>
+                
+                <div class="form-group">
+                    <label>Pasirinkite projektą (neprivaloma)</label>
+                    <button type="button" class="project-selector-btn" id="publicSelectProjectBtn" style="width: 100%; padding: 14px 16px; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; text-align: left; display: flex; justify-content: space-between; align-items: center;">
+                        <span><i class="fas fa-couch"></i> Pasirinkite projektą</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <input type="hidden" id="publicReviewProjectId">
+                    <div id="publicSelectedProjectContainer"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Atsiliepimo tekstas *</label>
+                    <textarea id="publicReviewComment" rows="4" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Nuotraukos (neprivaloma)</label>
+                    <label class="upload-dropzone" id="publicReviewImagesDropzone">
+                        <input type="file" id="publicReviewImages" multiple accept="image/*">
+                        <div class="dropzone-content">
+                            <div class="dropzone-icon">↑</div>
+                            <div class="dropzone-text">Tempkite nuotraukas arba spauskite</div>
+                            <div class="dropzone-subtext">JPG, PNG, WEBP</div>
+                        </div>
+                    </label>
+                    <div id="publicReviewImagesPreview" class="image-manager" style="grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); margin-top: 16px;"></div>
+                </div>
+                
+                                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="publicReviewConsent">
+                        <span class="checkbox-custom"></span>
+                        <span>Sutinku, kad mano kontaktiniai duomenys būtų matomi tik administracijai</span>
+                    </label>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="submit" class="save-btn">Siųsti atsiliepimą</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- PROJEKTO PERŽIŪROS MODALAS -->
+    <div class="modal" id="projectViewModal">
+        <div class="modal-box" style="max-width: 900px;">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-kicker" id="viewModalCategory">PROJEKTAS</div>
+                    <h2 id="viewModalTitle">Projekto pavadinimas</h2>
+                </div>
+                <button class="close-btn" id="closeViewModal">×</button>
+            </div>
+            
+            <div style="padding: 24px 34px;">
+                <p id="viewModalDescription" style="color: var(--muted); line-height: 1.6; margin-bottom: 24px;"></p>
+                
+                <div style="margin-bottom: 24px;">
+                    <div style="display: flex; gap: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--line); padding-bottom: 12px;">
+                        <button class="filter-btn active" id="viewBeforeBtn" style="padding: 8px 20px;">Prieš restauravimą</button>
+                        <button class="filter-btn" id="viewAfterBtn" style="padding: 8px 20px;">Po restauravimo</button>
+                    </div>
+                    
+                    <div id="viewGalleryGrid" class="image-manager" style="grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); max-height: 400px; overflow-y: auto; padding: 8px;"></div>
+                    
+                    <div style="display: flex; justify-content: center; gap: 16px; margin-top: 20px;">
+                        <button id="galleryPrevBtn" class="btn-outline" style="padding: 10px 20px;">
+                            <i class="fas fa-arrow-left"></i> Ankstesnė
+                        </button>
+                        <button id="galleryNextBtn" class="btn-outline" style="padding: 10px 20px;">
+                            Kita <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div id="galleryCounter" style="text-align: center; margin-top: 12px; font-size: 13px; color: var(--muted);"></div>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line);">
+                    <a href="galerija.html" class="btn-outline" style="text-decoration: none;">
+                        <i class="fas fa-images"></i> Peržiūrėti visus darbus
+                    </a>
+                    <a href="#contact" class="btn-primary" id="viewModalContactBtn" style="text-decoration: none;">
+                        <i class="fas fa-envelope"></i> Gauti konsultaciją
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">×</button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <img id="lightboxImage" src="" alt="">
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+    
+    <script src="js/main.js"></script>
+    <script src="js/index.js"></script>
+    <script src="js/reviews.js"></script>
+        <!-- HAMBURGER MYGTUKAS MOBILIAI NAVIGACIJAI -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var sidebar = document.querySelector('.sidebar');
+    var toggleBtn = document.getElementById('mobileMenuToggle');
+    var overlay = document.getElementById('sidebarOverlay');
+    
+    if (!sidebar || !toggleBtn) {
+        console.error('Elementai nerasti');
+        return;
+    }
+    
+    // Nustatome pradinę būseną
+    sidebar.style.position = 'fixed';
+    sidebar.style.left = '-280px';
+    sidebar.style.display = 'block';  // ← PRIDĖTA
+    sidebar.style.top = '0';
+    sidebar.style.width = '280px';
+    sidebar.style.height = '100vh';
+    sidebar.style.transition = 'left 0.3s ease';
+    sidebar.style.zIndex = '1000';
+    sidebar.style.background = 'var(--panel)';
+    sidebar.style.overflowY = 'auto';
+    
+    if (overlay) {
+        overlay.style.position = 'fixed';
+        overlay.style.top = '0';
+        overlay.style.left = '0';
+        overlay.style.width = '100%';
+        overlay.style.height = '100%';
+        overlay.style.background = 'rgba(0,0,0,0.5)';
+        overlay.style.zIndex = '999';
+        overlay.style.display = 'none';
+        overlay.style.cursor = 'pointer';
+    }
+    
+    function openMenu() {
+        sidebar.style.display = 'block';
+        sidebar.style.left = '0px';
+        if (overlay) overlay.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        console.log('Meniu atidarytas');
+    }
+    
+    function closeMenu() {
+        sidebar.style.left = '-280px';
+        if (overlay) overlay.style.display = 'none';
+        document.body.style.overflow = '';
+        console.log('Meniu uždarytas');
+    }
+    
+    toggleBtn.onclick = function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (sidebar.style.left === '0px') {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    };
+    
+    if (overlay) {
+        overlay.onclick = closeMenu;
+    }
+    
+    var navLinks = sidebar.querySelectorAll('.sidebar-project');
+    for (var i = 0; i < navLinks.length; i++) {
+        navLinks[i].onclick = closeMenu;
+    }
+    
+    function checkWidth() {
+
+    if (window.innerWidth <= 1024) {
+
+        toggleBtn.style.display = 'flex';
+
+        sidebar.style.left = '-280px';
+        sidebar.style.position = 'fixed';
+
+    } else {
+
+        toggleBtn.style.display = 'none';
+
+        if (overlay) overlay.style.display = 'none';
+
+        sidebar.style.left = '0';
+        sidebar.style.position = 'fixed';
+
+        document.body.style.overflow = '';
+    }
+}
+    
+    checkWidth();
+    window.onresize = checkWidth;
+});
+</script>
+</body>
+</html>
